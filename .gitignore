@@ -1,6 +1,8 @@
+readimg
 probe-chatimg
 *.jpg
 *.png
 *.webp
 *.key
 config
+config.groq
