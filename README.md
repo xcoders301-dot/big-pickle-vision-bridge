@@ -9,6 +9,18 @@ Gabungan dua helper native ARM64 (C, tanpa Python) untuk membaca gambar di STB A
 
 `probe-chatimg` **bergantung pada `readimg`** (`execvp("readimg", ...)`), makanya kedua sumber kini berada di repo yang sama.
 
+## Khusus model `Big Pickle` (`opencode/big-pickle`)
+
+Repo ini dibuat khusus untuk model **Big Pickle** (`providerID=opencode`, `modelID=big-pickle`) yang dipakai agent di STB ini. Model tersebut **tidak mendukung input gambar inline/base64** dari chat, sehingga saat user meng-upload gambar harness hanya meneruskan pesan teks:
+
+```
+ERROR: Cannot read image (this model does not support image input). Inform the user.
+```
+
+Tanpa helper ini, agent akan salah menjawab "saya tidak bisa melihat gambar", padahal filenya ada di DB lokal. Dengan `probe-chatimg`, model `big-pickle` tetap bisa "melihat" gambar upload lewat jalur eksternal: base64 dari SQLite → file JPG → `readimg` (Groq `qwen/qwen3.8-27b` vision) → hasil deskripsi dikembalikan sebagai teks ke `big-pickle`.
+
+Jadi alurnya: **user upload → `big-pickle` terima error → `probe-chatimg` → `readimg` → `big-pickle` baca deskripsinya**.
+
 ## Cara kerja `probe-chatimg`
 
 Saat model tidak mendukung input gambar, harness hanya meneruskan teks `ERROR: Cannot read image (this model does not support image input)`. Gambarnya sendiri tetap tersimpan sebagai **base64** di database lokal:
