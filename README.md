@@ -1,4 +1,6 @@
-# Dukungan baca gambar dari user upload
+# big-pickle-vision-bridge
+
+> Dukungan baca gambar dari user upload untuk model `Big Pickle` (`opencode/big-pickle`)
 
 Gabungan dua helper native ARM64 (C, tanpa Python) untuk membaca gambar di STB Armbian:
 
