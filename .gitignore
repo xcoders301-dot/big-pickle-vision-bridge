@@ -1,0 +1,6 @@
+probe-chatimg
+*.jpg
+*.png
+*.webp
+*.key
+config
